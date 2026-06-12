@@ -51,7 +51,7 @@
             "value": null
         },
         "AzureStackLCMAdminUsername": {
-            "value": null
+            "value": ""
         },
         "AzureStackLCMAdminPassword": {
             "value": null
@@ -69,7 +69,7 @@
             "value": "hci"
         },
         "identityProvider": {
-            "value": null
+            "value": ""
         },
         "securityLevel": {
             "value": "Recommended"
@@ -84,7 +84,7 @@
             "value": true
         },
         "smbClusterEncryption": {
-            "value": null
+            "value": false
         },
         "bitlockerBootVolume": {
             "value": true
@@ -99,7 +99,7 @@
             "value": true
         },
         "euLocation": {
-            "value": null
+            "value": false
         },
         "episodicDataUpload": {
             "value": true
@@ -125,7 +125,7 @@
             ]
         },
         "useDhcp": {
-            "value": null
+            "value": false
         },
         "dnsServerConfig": {
             "value": "UseDnsServer"
@@ -225,28 +225,28 @@
             ]
         },
         "storageConnectivitySwitchless": {
-            "value": null
+            "value": false
         },
         "enableStorageAutoIp": {
             "value": true
         },
         "customLocation": {
-            "value": null
+            "value": ""
         },
         "sbeVersion": {
-            "value": null
+            "value": ""
         },
         "sbeFamily": {
-            "value": null
+            "value": ""
         },
         "sbePublisher": {
-            "value": null
+            "value": ""
         },
         "sbeManifestSource": {
-            "value": null
+            "value": ""
         },
         "sbeManifestCreationDate": {
-            "value": null
+            "value": ""
         },
         "partnerProperties": {
             "value": []

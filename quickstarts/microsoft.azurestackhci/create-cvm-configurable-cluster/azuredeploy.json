@@ -360,7 +360,9 @@
                 }
             ],
             "type": "array",
-            "metadata": "The dns zones for deploying a hci cluster"
+            "metadata": {
+                "description": "The dns zones for deploying a hci cluster"
+            }
         },
         "physicalNodesSettings": {
             "defaultValue": [
@@ -504,7 +506,6 @@
         "LocalAdminCredentialSecretName": "[concat( parameters('clusterName'), '-', 'LocalAdminCredential')]",
         "domainAdminSecretValueVar": "[base64(concat(parameters('AzureStackLCMAdminUsername'),':',parameters('AzureStackLCMAdminPassword')))]",
         "KeyVaultDNS": "[if(equals(environment().name, 'AzureCloud'), 'vault.azure.net', 'vault.usgovcloudapi.net')]",
-        "secretsLocationVar": "[concat('https://',parameters('keyVaultName'), '.', variables('KeyVaultDNS'))]",
         "witnessTypeVar": "[if(equals(parameters('witnessType'), 'No Witness'), '','Cloud')]",
         "clusterWitnessStorageAccountNameVar": "[if(equals(parameters('witnessType'), 'No Witness'), '', parameters('clusterWitnessStorageAccountName'))]",
         "AzureServiceEndpointVar": "[if(equals(parameters('witnessType'), 'No Witness'), '', if(equals(environment().name, 'AzureCloud'), 'core.windows.net', 'core.usgovcloudapi.net'))]",
@@ -884,15 +885,24 @@
             "identity": {
                 "type": "SystemAssigned"
             },
-            "properties": {
-                "secretsLocations": [
-                    {
-                        "secretsType": "BackupSecrets",
-                        "secretsLocation": "[variables('secretsLocationVar')]"
-                    }
-                ]
-            },
+            "properties": {},
             "condition": "[equals(parameters('deploymentMode'), 'Validate')]"
+        },
+        "KVDomainAdminSecret": {
+            "type": "Microsoft.KeyVault/vaults/secrets",
+            "apiVersion": "2021-06-01-preview",
+            "name": "[concat(parameters('keyVaultName'), '/', variables('domainAdminSecretName'))]",
+            "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName'))]"
+            ],
+            "properties": {
+                "contentType": "Secret",
+                "value": "[variables('domainAdminSecretValueVar')]",
+                "attributes": {
+                    "enabled": true
+                }
+            }
         },
         "KVLocalAdminSecret": {
             "type": "Microsoft.KeyVault/vaults/secrets",
