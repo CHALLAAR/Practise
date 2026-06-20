@@ -1,0 +1,261 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "deploymentMode": {
+            "value": "Validate"
+        },
+        "keyVaultName": {
+            "value": ""
+        },
+        "createNewKeyVault": {
+            "value": true
+        },
+        "softDeleteRetentionDays": {
+            "value": 30
+        },
+        "diagnosticStorageAccountName": {
+            "value": ""
+        },
+        "logsRetentionInDays": {
+            "value": 30
+        },
+        "storageAccountType": {
+            "value": "Standard_LRS"
+        },
+        "clusterName": {
+            "value": ""
+        },
+        "domainFqdn": {
+            "value": "contoso.com"
+        },
+        "domainOUPath": {
+            "value": "OU=HCI,DC=contoso,DC=com"
+        },
+        "location": {
+            "value": "eastus"
+        },
+        "tenantId": {
+            "value": ""
+        },
+        "witnessType": {
+            "value": "Cloud"
+        },
+        "clusterWitnessStorageAccountName": {
+            "value": ""
+        },
+        "localAdminUserName": {
+            "value": "administrator"
+        },
+        "localAdminPassword": {
+            "value": null
+        },
+        "AzureStackLCMAdminUsername": {
+            "value": ""
+        },
+        "AzureStackLCMAdminPassword": {
+            "value": null
+        },
+        "hciResourceProviderObjectID": {
+            "value": ""
+        },
+        "arcNodeResourceIds": {
+            "value": [
+                "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/<resource-group-name>/providers/Microsoft.HybridCompute/machines/<node-1-name>",
+                "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/<resource-group-name>/providers/Microsoft.HybridCompute/machines/<node-2-name>"
+            ]
+        },
+        "namingPrefix": {
+            "value": "hci"
+        },
+        "identityProvider": {
+            "value": ""
+        },
+        "securityLevel": {
+            "value": "Recommended"
+        },
+        "driftControlEnforced": {
+            "value": true
+        },
+        "credentialGuardEnforced": {
+            "value": true
+        },
+        "smbSigningEnforced": {
+            "value": true
+        },
+        "smbClusterEncryption": {
+            "value": false
+        },
+        "bitlockerBootVolume": {
+            "value": true
+        },
+        "bitlockerDataVolumes": {
+            "value": true
+        },
+        "wdacEnforced": {
+            "value": true
+        },
+        "streamingDataClient": {
+            "value": true
+        },
+        "euLocation": {
+            "value": false
+        },
+        "episodicDataUpload": {
+            "value": true
+        },
+        "configurationMode": {
+            "value": "Express"
+        },
+        "subnetMask": {
+            "value": "255.255.255.0"
+        },
+        "defaultGateway": {
+            "value": "<gateway-ip-address>"
+        },
+        "startingIPAddress": {
+            "value": "<starting-ip-address>"
+        },
+        "endingIPAddress": {
+            "value": "<ending-ip-address>"
+        },
+        "dnsServers": {
+            "value": [
+                "<dns-server-ip-address>"
+            ]
+        },
+        "useDhcp": {
+            "value": false
+        },
+        "dnsServerConfig": {
+            "value": "UseDnsServer"
+        },
+        "dnsZones": {
+            "value": []
+        },
+        "physicalNodesSettings": {
+            "value": [
+                {
+                    "name": "<node-1-name>",
+                    "ipv4Address": "<node-1-ip-address>"
+                },
+                {
+                    "name": "<node-2-name>",
+                    "ipv4Address": "<node-2-ip-address>"
+                }
+            ]
+        },
+        "networkingType": {
+            "value": "switchedMultiServerDeployment"
+        },
+        "networkingPattern": {
+            "value": "hyperConverged"
+        },
+        "intentList": {
+            "value": [
+                {
+                    "name": "ManagementCompute",
+                    "trafficType": [
+                        "Management",
+                        "Compute"
+                    ],
+                    "adapter": [
+                        "ethernet",
+                        "ethernet 2"
+                    ],
+                    "overrideVirtualSwitchConfiguration": false,
+                    "virtualSwitchConfigurationOverrides": {
+                        "enableIov": "",
+                        "loadBalancingAlgorithm": ""
+                    },
+                    "overrideQosPolicy": false,
+                    "qosPolicyOverrides": {
+                        "priorityValue8021Action_SMB": "",
+                        "priorityValue8021Action_Cluster": "",
+                        "bandwidthPercentage_SMB": ""
+                    },
+                    "overrideAdapterProperty": false,
+                    "adapterPropertyOverrides": {
+                        "jumboPacket": "",
+                        "networkDirect": "",
+                        "networkDirectTechnology": ""
+                    }
+                },
+                {
+                    "name": "Storage",
+                    "trafficType": [
+                        "Storage"
+                    ],
+                    "adapter": [
+                        "ethernet 3",
+                        "ethernet 4"
+                    ],
+                    "overrideVirtualSwitchConfiguration": false,
+                    "virtualSwitchConfigurationOverrides": {
+                        "enableIov": "",
+                        "loadBalancingAlgorithm": ""
+                    },
+                    "overrideQosPolicy": false,
+                    "qosPolicyOverrides": {
+                        "priorityValue8021Action_SMB": "",
+                        "priorityValue8021Action_Cluster": "",
+                        "bandwidthPercentage_SMB": ""
+                    },
+                    "overrideAdapterProperty": false,
+                    "adapterPropertyOverrides": {
+                        "jumboPacket": "",
+                        "networkDirect": "",
+                        "networkDirectTechnology": ""
+                    }
+                }
+            ]
+        },
+        "storageNetworkList": {
+            "value": [
+                {
+                    "name": "Storage1Network",
+                    "networkAdapterName": "ethernet 3",
+                    "vlanId": "711"
+                },
+                {
+                    "name": "Storage2Network",
+                    "networkAdapterName": "ethernet 4",
+                    "vlanId": "712"
+                }
+            ]
+        },
+        "storageConnectivitySwitchless": {
+            "value": false
+        },
+        "enableStorageAutoIp": {
+            "value": true
+        },
+        "customLocation": {
+            "value": ""
+        },
+        "sbeVersion": {
+            "value": ""
+        },
+        "sbeFamily": {
+            "value": ""
+        },
+        "sbePublisher": {
+            "value": ""
+        },
+        "sbeManifestSource": {
+            "value": ""
+        },
+        "sbeManifestCreationDate": {
+            "value": ""
+        },
+        "partnerProperties": {
+            "value": []
+        },
+        "partnerCredentiallist": {
+            "value": []
+        },
+        "confidentialVmIntent": {
+            "value": "Enable"
+        }
+    }
+}
